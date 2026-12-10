@@ -65,4 +65,4 @@ streamlit run streamlit_app.py
 Python, TensorFlow/Keras, MobileNetV2, Pandas, Matplotlib, Streamlit
 
 ---
-**Josua Simanjuntak** . [LinkedIn](https://www.linkedin.com/in/USERNAME-KAMU)
+**Josua Simanjuntak** . [LinkedIn](https://www.linkedin.com/in/josua-simanjuntak1)
