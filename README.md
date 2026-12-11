@@ -27,25 +27,28 @@ standar penilaian tingkat kematangan.
 
 ## Hasil
 
-| Model | Test Accuracy | Test Loss | Parameter |
-|---|---|---|---|
-| CNN baseline | 0,65 | 0,98 | 110 ribu |
-| **MobileNetV2 (transfer learning)** | **0,85** | **0,39** | 2,26 juta (yang dilatih hanya head) |
+Model yang dipakai di aplikasi: **EfficientNetV2-B0** dengan transfer learning dan fine-tuning
+30 layer terakhir (5,9 juta parameter), diuji pada **718 gambar** test dari split resmi dataset.
 
-F1-score per kelas (test set):
+| Metrik | Nilai |
+|---|---|
+| Test accuracy | **0,82** |
+| Macro F1 | **0,83** |
+| Tepat atau meleset 1 tingkat | **95%** |
 
-| Kelas | CNN baseline | MobileNetV2 |
-|---|---|---|
-| Immature | 0,88 | **0,98** |
-| Partially Ripe | 0,42 | **0,70** |
-| Fully Ripe | 0,66 | **0,77** |
-| Over Ripe | 0,50 | **0,84** |
-| Decayed | 0,69 | **0,93** |
+| Kelas | Precision | Recall | F1-score | Jumlah test |
+|---|---|---|---|---|
+| Immature | 0,86 | 0,91 | 0,89 | 115 |
+| Partially Ripe | 0,82 | 0,78 | 0,80 | 213 |
+| Fully Ripe | 0,81 | 0,81 | 0,81 | 225 |
+| Over Ripe | 0,79 | 0,73 | 0,76 | 102 |
+| Decayed | 0,82 | 0,95 | 0,88 | 63 |
 
 **Temuan utama:**
-- Kelas **Immature** dan **Decayed**, dua kelas paling krusial saat jual-beli, dikenali dengan sangat baik (F1 0,98 dan 0,93).
-- Kelemahan terbesar ada pada **Partially Ripe**: 22 gambar diprediksi sebagai Fully Ripe, karena kedua kelas sama-sama memiliki buah merah-oranye dan berlatar tanah.
-- Kesalahan Over Ripe yang diprediksi Decayed turun dari 37 menjadi 7 setelah memakai transfer learning.
+- **Decayed** (95%) dan **Immature** (91%) paling sering dikenali dengan benar.
+- Kesalahan terbanyak terjadi antara **Partially Ripe dan Fully Ripe** (53 dari 131 kesalahan), dua tingkat yang berdekatan.
+- **Over Ripe** paling sulit (73%) dan tertukar dengan Decayed, Fully Ripe, serta Partially Ripe.
+
 
 ## Keterbatasan & Pengembangan
 - Menambah data untuk kelas Partially Ripe dan Fully Ripe agar batas keduanya lebih jelas
