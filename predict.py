@@ -4,20 +4,20 @@ import streamlit as st
 from PIL import Image
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Input, Rescaling, GlobalAveragePooling2D, Dropout, Dense
-from tensorflow.keras.applications import MobileNetV2
+from tensorflow.keras.applications import EfficientNetV2B0
 
 
-base_model = MobileNetV2(weights=None, include_top=False, input_shape=(224, 224, 3))
+base_model = EfficientNetV2B0(weights=None, include_top=False, input_shape=(224, 224, 3))
 model = Sequential()
 model.add(Input(shape=(224, 224, 3)))
-model.add(Rescaling(scale=2.0, offset=-1.0))
+model.add(Rescaling(scale=255.0))
 model.add(base_model)
 model.add(GlobalAveragePooling2D())
 model.add(Dropout(0.3))
 model.add(Dense(5, activation='softmax'))
 
 
-model.load_weights('model_sawit.keras')
+model.load_weights('model_sawit_effv2.weights.h5')
 
 
 kelas = ['Immature', 'Partially Ripe', 'Fully Ripe', 'Over Ripe', 'Decayed']
